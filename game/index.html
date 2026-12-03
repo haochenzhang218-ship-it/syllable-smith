@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Syllable Smith — forge real words from chunks</title>
+<meta name="description" content="Syllable Smith: a 90-second word game. Snap letter-chunks together to forge real English words. Longer words and hot streaks score more.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">Syllable Smith<small>forge words from chunks</small></div>
+    <div class="hud">
+      <div class="stat"><div class="label">Score</div><div class="value" id="hud-score">0</div></div>
+      <div class="stat combo" id="hud-combo-box"><div class="label">Combo</div><div class="value" id="hud-combo">×1.0</div></div>
+      <div class="stat time" id="hud-time-box"><div class="label">Time</div><div class="value" id="hud-time">1:30</div></div>
+      <div class="stat"><div class="label">Words</div><div class="value" id="hud-words">0</div></div>
+    </div>
+  </header>
+
+  <div class="timerbar" id="timerbar"><div id="timerfill" style="width:100%"></div></div>
+
+  <section class="panel" id="forge-panel">
+    <div class="forge-label">The forge — your word</div>
+    <div class="build" id="build"></div>
+    <div class="actions">
+      <button class="btn-forge" id="btn-forge" type="button">FORGE IT</button>
+      <button class="btn-ghost" id="btn-clear" type="button">Clear</button>
+      <button class="btn-ghost" id="btn-newrack" type="button">Fresh rack</button>
+    </div>
+    <div class="feedback info" id="feedback">Click chunks to build a word, then Forge it.</div>
+  </section>
+
+  <section class="panel">
+    <div class="forge-label">Chunk rack — click to snap a chunk into the forge</div>
+    <div class="rack" id="rack"></div>
+  </section>
+
+  <section class="panel found">
+    <h3>Forged words</h3>
+    <div class="chips" id="found"></div>
+  </section>
+
+  <footer>Syllable Smith — every word is a real English word. No network, no account, just the forge.</footer>
+</div>
+
+<!-- Title / how to play -->
+<div class="overlay" id="screen-title">
+  <div class="card">
+    <h1>Syllable Smith</h1>
+    <p class="tagline">Snap letter-chunks together. Forge real words. Beat the clock.</p>
+    <ol class="rules">
+      <li><b>The twist:</b> you don't get letters — you get <b>chunks</b> like UN, BREAK and ABLE. Snap them together to forge a real word: <b>UN + BREAK + ABLE = UNBREAKABLE</b>.</li>
+      <li><b>Only real words score.</b> Fake words break your combo. Forged words are replaced, so the rack never runs dry.</li>
+      <li><b>Longer pays more:</b> 10 points a letter, +15 for every chunk past the second. Forge words in a row without a miss and your combo multiplies up to ×2.</li>
+      <li><b>90 seconds.</b> Forge as many words as you can before the forge cools.</li>
+    </ol>
+    <p class="controls">Click a chunk to add it, click it again to take it back ·
+      Keys <kbd>1</kbd>–<kbd>8</kbd> pick chunks · <kbd>Enter</kbd> forges ·
+      <kbd>Backspace</kbd> removes the last chunk · <kbd>N</kbd> fresh rack</p>
+    <button class="btn-play" id="btn-play" type="button">START FORGING</button>
+    <div class="best" id="best-line" hidden>Best score so far: <b id="best-score">0</b></div>
+  </div>
+</div>
+
+<!-- Game over -->
+<div class="overlay" id="screen-over" hidden>
+  <div class="card">
+    <div class="final-label">Time — the forge cools</div>
+    <div class="final-score" id="final-score">0</div>
+    <div class="final-label">points</div>
+    <div class="stats">
+      <div class="stat-cell"><div class="v" id="stat-words">0</div><div class="k">Words forged</div></div>
+      <div class="stat-cell"><div class="v" id="stat-best">—</div><div class="k">Best word</div></div>
+      <div class="stat-cell"><div class="v" id="stat-longest">—</div><div class="k">Longest word</div></div>
+      <div class="stat-cell"><div class="v" id="stat-accuracy">100%</div><div class="k">Accuracy</div></div>
+      <div class="stat-cell"><div class="v" id="stat-streak">0</div><div class="k">Best streak</div></div>
+      <div class="stat-cell"><div class="v" id="stat-best-score">0</div><div class="k">Best score</div></div>
+    </div>
+    <button class="btn-play" id="btn-again" type="button">FORGE AGAIN</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
